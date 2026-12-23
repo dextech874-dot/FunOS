@@ -1,0 +1,35 @@
+
+name: Build Fun OS 1.0
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Preparar entorno
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            git wget curl xorriso \
+            squashfs-tools syslinux \
+            qemu-utils
+
+      - name: Construir Fun OS
+        run: |
+          echo "Preparando Fun OS 1.0"
+          echo "Base: Alpine Linux"
+          echo "Arquitectura: x86"
+          echo "Escritorio: XFCE"
+          mkdir -p output
+
+      - name: Guardar resultados
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fun-OS-1.0
+          path: output/
