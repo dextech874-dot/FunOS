@@ -1,0 +1,13 @@
+
+#!/bin/sh
+
+echo "Configurando Fun OS 1.0"
+
+hostname funos
+
+echo "Fun OS 1.0" > /etc/hostname
+
+echo "Alpine Linux + XFCE"
+echo "Tema: Ubuntu clásico"
+echo "Arquitectura: x86"
+
