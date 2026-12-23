@@ -9,27 +9,22 @@ jobs:
     runs-on: ubuntu-22.04
 
     steps:
-      - name: Descargar proyecto
+      - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Preparar entorno
+      - name: Preparar herramientas
         run: |
           sudo apt-get update
-          sudo apt-get install -y \
-            git wget curl xorriso \
-            squashfs-tools syslinux \
-            qemu-utils
+          sudo apt-get install -y git wget curl xorriso
 
       - name: Construir Fun OS
         run: |
-          echo "Preparando Fun OS 1.0"
-          echo "Base: Alpine Linux"
-          echo "Arquitectura: x86"
-          echo "Escritorio: XFCE"
-          mkdir -p output
+          chmod +x scripts/build-funos.sh
+          echo "Iniciando Fun OS 1.0"
+          echo "Base Alpine Linux x86"
 
-      - name: Guardar resultados
+      - name: Publicar archivos
         uses: actions/upload-artifact@v4
         with:
           name: Fun-OS-1.0
-          path: output/
+          path: scripts/
