@@ -1,22 +1,22 @@
 
 #!/bin/sh
+set -eu
 
-profile_funos() {
-    profile_standard
+echo "================================"
+echo "          FUN OS 1.0"
+echo "================================"
 
-    title="Fun OS 1.0"
-    desc="Alpine Linux with classic Ubuntu desktop"
-    arch="x86"
-    image_name="fun-os"
+apk update
+apk add git alpine-conf
 
-    apks="$apks
-        xfce4
-        xfce4-terminal
-        thunar
-        firefox-esr
-        dbus
-        lightdm
-        greybird-gtk-theme
-        adwaita-icon-theme
-    "
-}
+git clone --depth 1 --branch v3.21 \
+  https://github.com/alpinelinux/aports.git
+
+mkdir -p output
+
+echo "Preparando compilación de Fun OS"
+echo "Base: Alpine Linux"
+echo "Arquitectura: x86"
+echo "Escritorio: XFCE"
+
+echo "Configuración preparada."
